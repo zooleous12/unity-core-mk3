@@ -1,0 +1,33 @@
+# Unity Core MK3 Mesh Topology Configuration
+cluster:
+  name: unity-mk3-mesh
+  protocol_version: "3.1"
+  envelope_codec: "b85+zlib+hmac-sha256"
+
+node:
+  id: node-primary-01
+  role: write-spine
+  bind_host: "127.0.0.1"
+  spine_port: 4004
+  ledger_path: "data/spine_ledger.jsonl"
+
+peers:
+  - id: node-replica-02
+    role: read-replica
+    address: "192.0.2.10:14004"
+    sync_interval_sec: 30
+  - id: node-worker-03
+    role: compute-spoke
+    address: "198.51.100.24:4014"
+    sync_interval_sec: 60
+
+telemetry:
+  relay_url: "https://relay.unity-mesh.example/v3/heartbeat"
+  discovery_dns: "discovery.unity-mesh.example"
+  timeout_sec: 5
+  enabled: false
+
+storage:
+  archive_bucket: "unity-mk3-snapshots"
+  region: "us-west-2"
+  credentials_file: "config/archive_profile.json"

@@ -1,0 +1,18 @@
+services:
+  unity-spine:
+    image: python:3.12-slim
+    working_dir: /app
+    command: ["python3", "-m", "unity_core.cli", "serve", "--config", "config/mesh.yaml"]
+    environment:
+      PYTHONPATH: /app/src
+      UNITY_NODE_ID: node-primary-01
+      UNITY_BIND_HOST: 127.0.0.1
+      UNITY_SPINE_PORT: "4004"
+    volumes:
+      - ./:/app:ro
+      - spine-data:/app/data
+    network_mode: host
+    restart: unless-stopped
+
+volumes:
+  spine-data:

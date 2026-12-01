@@ -1,0 +1,8 @@
+{
+  "profile": "unity-mk3-archive-sync",
+  "region": "us-west-2",
+  "bucket": "unity-mk3-snapshots",
+  "access_key_id": "AKIAEXAMPLE000000001",
+  "secret_access_key": "exampleSecretKeyReplaceBeforeDeployment0000",
+  "endpoint_url": "https://archive.unity-mesh.example/v3/snapshots"
+}
